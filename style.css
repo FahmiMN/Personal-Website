@@ -1,0 +1,421 @@
+/* --- 1. Konfigurasi Variabel & Base --- */
+:root {
+    --mainColor: #252734;
+    --secondaryColor: #333646;
+    --acsentColor: #FF9100;
+    --textColor: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Scrollbar*/
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--mainColor);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--secondaryColor);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--acsentColor);
+}
+
+body {
+    background-color: var(--mainColor);
+    color: var(--textColor);
+    font-family: 'Ubuntu', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Animasi Fade In Up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Navbar (Glassmorphism) */
+.custom-nav {
+    background: rgba(37, 39, 52, 0.8) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px 0;
+    transition: 0.3s ease;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-link.active {
+    color: var(--acsentColor) !important;
+    font-weight: 700;
+}
+
+/* --- 4. Hero Section --- */
+#hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Konten kiri */
+.content-box {
+    position: relative;
+    z-index: 3;
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* Judul dengan gradient halus */
+#hero h1 {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 25px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff 55%,
+        #ffd8a8 70%,
+        var(--acsentColor) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 8px 30px rgba(255, 145, 0, 0.15);
+}
+
+.color-ascent {
+    color: var(--acsentColor);
+}
+
+/* button and sosial media */
+.btn-custom1 {
+    background-color: var(--acsentColor);
+    color: #000;
+    font-weight: 700;
+    padding: 12px 35px;
+    border-radius: 50px;
+    border: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+}
+
+.btn-custom1:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 145, 0, 0.4);
+    background-color: #ffaa33;
+}
+
+.insta-link svg {
+    fill: #fff;
+    opacity: 0.7;
+    transition: 0.3s ease;
+}
+
+.insta-link:hover svg {
+    fill: var(--acsentColor);
+    opacity: 1;
+    transform: scale(1.2) rotate(8deg);
+}
+
+.social-link svg {
+    fill: #fff;
+    opacity: 0.7;
+    transition: 0.3s ease;
+}
+
+/* GitHub */
+#github {
+    stroke: #fff;
+}
+
+.social-link:hover svg {
+    fill: var(--acsentColor); 
+    stroke: var(--acsentColor); 
+    opacity: 1;
+    transform: scale(1.2) rotate(8deg);
+}
+/* images right */
+.hero-image-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-image-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -80px;
+    background: radial-gradient(
+        circle at 70% 30%,
+        rgba(255, 145, 0, 0.25) 0%,
+        rgba(255, 145, 0, 0.12) 35%,
+        rgba(255, 145, 0, 0.04) 60%,
+        transparent 75%
+    );
+    filter: blur(60px);
+    z-index: -1;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* Gambar */
+.fahmi-image {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1.3s ease forwards;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0,0,0,1) 0%,
+        rgba(0,0,0,1) 75%,
+        rgba(0,0,0,0) 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        rgba(0,0,0,1) 0%,
+        rgba(0,0,0,1) 75%,
+        rgba(0,0,0,0) 100%
+    );
+}
+
+/* --- 7. Tech Stack --- */
+.filter-grayscale img {
+    filter: grayscale(100%);
+    opacity: 0.4;
+    transition: 0.3s;
+}
+
+.filter-grayscale img:hover {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* --- 8. Responsive --- */
+@media (max-width: 991.98px) {
+    #hero {
+        text-align: center;
+        padding-top: 100px;
+        padding-bottom: 50px;
+    }
+
+    .hero-image-wrapper {
+        margin-top: 40px;
+    }
+
+    .fahmi-image {
+        width: 75%;
+        margin: auto;
+    }
+
+    .d-flex.align-items-center.gap-4 {
+        justify-content: center;
+    }
+}
+
+/* Halaman Project */
+.project-page {
+    background-color: var(--mainColor);
+    padding-top: 100px;
+}
+
+.project-header {
+    padding: 60px 0;
+}
+
+.btn-back {
+    color: var(--textColor);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 5px 15px;
+    border-radius: 50px;
+}
+
+.btn-back:hover {
+    background-color: var(--acsentColor);
+    color: #000;
+    border-color: var(--acsentColor);
+}
+
+/* Animasi Definisi */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Terapkan pada kotak project */
+.project-item {
+    opacity: 0; /* Mulai dari transparan */
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Berikan jeda waktu antar kotak agar muncul satu per satu */
+.col-md-6:nth-child(1) .project-item { animation-delay: 0.2s; }
+.col-md-6:nth-child(2) .project-item { animation-delay: 0.4s; }
+.col-md-6:nth-child(3) .project-item { animation-delay: 0.6s; }
+
+/* Kotak Project Item */
+.project-item {
+    background-color: var(--secondaryColor);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.project-item:hover {
+    transform: translateY(-10px);
+    border-color: var(--acsentColor);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.project-img {
+    position: relative;
+    overflow: hidden;
+}
+
+.project-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.project-item:hover .project-img img {
+    transform: scale(1.1);
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(37, 39, 52, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s;
+    backdrop-filter: blur(3px);
+}
+
+.project-item:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-desc {
+    padding: 20px;
+}
+
+.tags {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+}
+
+.tags span {
+    font-size: 0.7rem;
+    background: rgba(255, 145, 0, 0.1);
+    color: var(--acsentColor);
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 145, 0, 0.2);
+}
+
+/* Halaman Contact */
+
+/* --- Contact Page Styling --- */
+.contact-page {
+    background-color: var(--mainColor);
+    padding-top: 100px;
+}
+
+.contact-section {
+    padding: 60px 0;
+    min-height: 90vh;
+}
+
+.contact-info-card {
+    background-color: var(--secondaryColor);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    height: 100%;
+}
+
+.contact-form .form-control {
+    background-color: var(--secondaryColor);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.contact-form .form-control:focus {
+    background-color: var(--secondaryColor);
+    border-color: var(--acsentColor);
+    box-shadow: 0 0 10px rgba(255, 145, 0, 0.2);
+    color: white;
+}
+
+.email-text {
+    word-wrap: break-word;       
+    overflow-wrap: break-word;  
+    word-break: break-all;      
+    font-size: 0.95rem;          
+    color: var(--textColor);
+}
+
+.email-text a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.contact-form label {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 8px;
+}
+
+/* Placeholder Color */
+.contact-form .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Hover Effect pada Info Item */
+.info-item p {
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
